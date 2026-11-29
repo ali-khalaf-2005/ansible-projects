@@ -1,0 +1,9 @@
+# Machine-specific inventory and secrets
+**/inventory.ini
+**/vault-password-file
+**/*.retry
+
+# Local editor / OS files
+.vscode/
+.idea/
+.DS_Store
