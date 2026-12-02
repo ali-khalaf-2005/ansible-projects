@@ -1,0 +1,18 @@
+---
+- name: Basic Server Installation
+  hosts: rocky_servers
+  gather_facts: true
+  become: true
+
+  tasks:
+    - name: Update DNF Cache
+      ansible.builtin.dnf:
+        update_cache: true
+
+    - name: Install Required Packages
+      ansible.builtin.package:
+        name:
+          - nginx
+          - git
+          - curl
+        state: present
