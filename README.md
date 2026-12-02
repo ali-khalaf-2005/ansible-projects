@@ -7,6 +7,7 @@ A collection of practical Ansible labs built in a local virtualized environment 
 | Project | Level | What it covers |
 |---|---|---|
 | [01 - Basic Server Automation](./01-basic-server-automation/) | Beginner | Inventory, connectivity checks, Ansible facts, and a first playbook |
+| [02 - Automated Package Management](./02-package-management/) | Beginner | DNF cache updates, package installation, privilege escalation, and idempotency |
 
 ## Lab approach
 
