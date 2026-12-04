@@ -1,0 +1,31 @@
+---
+- name: Manage Users and Groups
+  hosts: rocky_servers
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Create Developers Group
+      ansible.builtin.group:
+        name: developers
+        state: present
+
+    - name: Create Ahmed User
+      ansible.builtin.user:
+        name: ahmed
+        group: developers
+        state: present
+
+    - name: Create Mohamed User
+      ansible.builtin.user:
+        name: mohamed
+        group: developers
+        state: present
+
+    - name: Create Developers Directory
+      ansible.builtin.file:
+        path: /opt/developers
+        state: directory
+        owner: root
+        group: developers
+        mode: '2775'
