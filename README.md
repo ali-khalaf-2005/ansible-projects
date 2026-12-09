@@ -9,6 +9,7 @@ A collection of practical Ansible labs built in a local virtualized environment 
 | [01 - Basic Server Automation](./01-basic-server-automation/) | Beginner | Inventory, connectivity checks, Ansible facts, and a first playbook |
 | [02 - Automated Package Management](./02-package-management/) | Beginner | DNF cache updates, package installation, privilege escalation, and idempotency |
 | [03 - Users and Groups Management](./03-users-groups-management/) | Beginner | Linux groups and users, primary group assignment, directory ownership, permissions, and SetGID |
+| [04 - Files and Directories Automation](./04-files-directories-automation/) | Beginner | Directory and file creation, permissions, loops, copying files, symbolic links, and cleanup |
 | [05 - Service Management](./05-service-management/) | Beginner | Managing Nginx, SSH, and Chrony service states and boot-time enablement |
 
 ## Lab approach
