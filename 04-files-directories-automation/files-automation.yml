@@ -1,0 +1,62 @@
+---
+- name: Automate Files and Directories
+  hosts: rocky_servers
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Create Application Directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+      loop:
+        - /opt/webapp
+        - /opt/webapp/config
+        - /opt/webapp/logs
+        - /opt/webapp/data
+
+    - name: Create Application Config File
+      ansible.builtin.copy:
+        content: "APP_ENV=production\n"
+        dest: /opt/webapp/config/app.conf
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Create Empty Log File
+      ansible.builtin.file:
+        path: /opt/webapp/logs/app.log
+        state: touch
+        owner: root
+        group: root
+        mode: '0640'
+
+    - name: Create Info File
+      ansible.builtin.copy:
+        content: "Managed by Ansible\n"
+        dest: /opt/webapp/data/info.txt
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Copy Welcome File
+      ansible.builtin.copy:
+        src: files/welcome.txt
+        dest: /opt/webapp/welcome.txt
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Create Symbolic Link
+      ansible.builtin.file:
+        src: /opt/webapp/config
+        dest: /opt/webapp/current
+        state: link
+
+    - name: Remove Old Configuration
+      ansible.builtin.file:
+        path: /opt/webapp/old.conf
+        state: absent
