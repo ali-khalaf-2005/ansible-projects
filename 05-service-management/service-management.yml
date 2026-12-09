@@ -1,0 +1,24 @@
+---
+- name: service-management
+  hosts: rocky_servers
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Ensure Nginx Is Running and Enabled
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Ensure SSH Is Running and Enabled
+      ansible.builtin.service:
+        name: sshd
+        state: started
+        enabled: true
+
+    - name: Ensure Chronyd Is Running and Enabled
+      ansible.builtin.service:
+        name: chronyd
+        state: started
+        enabled: true
