@@ -1,0 +1,2 @@
+[rocky_servers]
+rocky1 ansible_host=YOUR_MANAGED_NODE_IP ansible_user=YOUR_SSH_USER
