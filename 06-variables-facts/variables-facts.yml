@@ -1,0 +1,49 @@
+---
+- name: Variables and Facts Management
+  hosts: rocky_servers
+  become: true
+  gather_facts: true
+
+  vars:
+    app_name: webapp
+    app_version: "1.0"
+    app_environment: production
+    app_owner: ali
+
+  tasks:
+    - name: Create Application Directory
+      ansible.builtin.file:
+        path: "/opt/{{ app_name }}"
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+
+    - name: Create Application Configuration
+      ansible.builtin.copy:
+        content: |
+          APP_NAME={{ app_name }}
+          APP_VERSION={{ app_version }}
+          APP_ENV={{ app_environment }}
+          APP_OWNER={{ app_owner }}
+        dest: "/opt/{{ app_name }}/app.conf"
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Display Application Information
+      ansible.builtin.debug:
+        msg:
+          - "Application: {{ app_name }}"
+          - "Version: {{ app_version }}"
+          - "Environment: {{ app_environment }}"
+          - "Owner: {{ app_owner }}"
+
+    - name: Display Server Facts
+      ansible.builtin.debug:
+        msg:
+          - "Hostname: {{ ansible_hostname }}"
+          - "Distribution: {{ ansible_distribution }}"
+          - "OS Version: {{ ansible_distribution_version }}"
+          - "CPU Cores: {{ ansible_processor_vcpus }}"
+          - "Total Memory: {{ ansible_memtotal_mb }} MB"
